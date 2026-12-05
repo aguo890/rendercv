@@ -1,0 +1,326 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.5/schema.json
+#
+# MASTER CV — capability inventory (not a 1-page final resume).
+# Agent docs (sel_751-style framework): docs/cv/README.md
+#   CONTEXT.md | MASTER_CV_CONTRACT.md | XAI_CAPABILITY_INVENTORY.md | DECISION_LOG.md
+# Private xAI product depth: ~/xAI_Internship/sel_751_dashboard_db/ (AGENTS.md, CONTEXT.md, …)
+# After edits: sync Aaron_Guo_CV.yaml + re-render generated_cvs/master_cv.pdf
+#
+cv:
+  name: Aaron Guo
+  location: Washington, D.C.
+  email: compsci.aaron.guo@gmail.com
+  phone: "+1 980-337-0681"
+  website: https://aguo890.github.io/
+  social_networks:
+  - network: LinkedIn
+    username: guo-aaron
+  - network: GitHub
+    username: aguo890
+  # custom_connections:
+  #   - label: "My Portfolio"
+  #     url: "https://portfolio.com"
+  #     icon: "Link" # Uses FontAwesome icons
+  sections:
+    experience:
+    - company: SpaceXAI
+      position: "Controls Engineering Intern (Return Offer, Not Signed)"
+      location: Memphis, TN
+      date: 2026-06 – 2026-08
+      # Long master inventory for AI tailor. One idea per bullet. Dense > wordy.
+      # Angles in comments = selection hints. Tailor reframes + picks subset.
+      # Employer brand: SpaceXAI (not "xAI" on resume). Product depth: ~/xAI_Internship/sel_751_dashboard_db
+      # Numbers: measured values from private repo docs (see inventory §3/§7); "design target" flagged inline.
+      highlights:
+      # [scope]
+      - "Supported power, cooling, and automation infrastructure across multi-site hyperscale AI clusters (**200,000+ GPUs**)."
+      - "Core product in production on **2** datacenter sites (per-site collector VMs + app stacks); fleet design target **~10k** relays, **30–40k** devices incl. meters."
+      # [pace / ownership]
+      - "0→1 owner: given \"get protective relays (SELs) online,\" discovered IPs/network pathing, designed the full stack, and deployed production multi-site in **~4 weeks** (24 days to first prod, 30 to second site)."
+      - "Continued as primary owner end-to-end (schema → API → UI → collectors → deploy → docs): **3,400+ commits**, **1,800+ automated tests**, 60+ tables on the core product."
+      - "Same-day ships under real deadlines: fleet event-log capture requested 4 PM → in prod ~1 AM, caught a live breaker trip the next morning; leadership risk register live the day it was asked for."
+      - "Shipped production features and internal tools on an hours-to-days cycle across **20 repos** (**3,800 commits**, 75 active days); sustained **80+ hr/week** pace in a greenfield environment."
+      # [software / backend / fullstack]
+      - "Built production **FastAPI** + **MySQL 8.4** service (Python 3.12, thin PyMySQL repository layer, no ORM) for live industrial config capture, design-baseline comparison, drift detection, and review workflows."
+      - "Expanded MVP → operator product: wallboards, multi-view comparison, device inventory, job orchestration, alarms/incidents, trip investigation, charts, admin console."
+      - "Multi-site architecture: one codebase, isolated per-site DB/stack, horizontal scale via new collectors (no product forks)."
+      - "Hand-built idempotent migration engine (**71** re-runnable steps with ledger) over a 60+-table schema: comparison views, snapshot caches, poll leases/locks, incidents, audit, usage telemetry."
+      - "Wrote a relay settings-file parser (state machine; multi-assignment lines, logic expressions preserved verbatim) + event/metering loaders with content-hash skip-unchanged (sweep **61 s → 22 s**)."
+      - "Unified event-log/incident model: event identity hashing, sequence-of-events burst sessionization, cross-relay bus-parent incidents, clock-trust grading, breaker-fail detection."
+      - "Materialized stale-while-revalidate snapshot caches with CRC32 rewrite-skip: fleet status count **456 ms → 4.6 ms**; multi-resolution metering series (raw + 15-min rollups) with tiered retention."
+      - "Realtime layer: **SSE** payload-free change pings + **WebSocket** telemetry stream; alarm-by-exception notification tiers (toast → banner → **Slack** Block Kit / SMTP escalation)."
+      - "Auth: **Okta OIDC** SSO (RS256 verify), JWT sessions, one-time OAuth tokens, 4-rung RBAC plus fail-closed capability/persona grants, break-glass login, session revocation."
+      - "Operator UI for exception-first status, investigation, and live health (calm default, alarm on deviation)."
+      - "No-build vanilla **JS/CSS** frontend: virtualized tables, Cmd-K command palette, deep links, theme/density system; **79** headless-Chrome DOM layout contract tests + XSS-sink ratchet."
+      - "Frontend performance discipline: O(on-screen) hot paths, paint-first progressive loaders, intent-gated hover prefetch (**74 → 2** GETs), single-flight caches, generation tokens."
+      # [systems / distributed / datacenter]
+      - "High-concurrency read-only fleet polling of industrial devices (**telnet** automation, **Modbus** TCP/RTU); design target **~10k+** devices."
+      - "Wrote an asyncio telnet capture engine (byte-identical output to the thread engine): **~4×** faster capture loop, 1 OS thread vs 794; **1,362** sessions in **6 s** (~227/s)."
+      - "Tuned fleet waves: **2,252** relay targets captured in **~35 s** per wave; job wall time 174–213 s → ~81 s; event re-parse **625k → 13.6k** rows/cycle (~98% skipped)."
+      - "**Modbus TCP → RS-485 RTU** via serial gateways to LV breaker trip units: contiguous block reads (**117 → 39** transactions, −67%), gateway-aware concurrency (~**5.9k** breakers per ~9 s wave), vendor register-map calibration incl. byte-swap decode."
+      - "Durable poll-job store: leases, orphan reaper, heartbeat admission, per-kind concurrency slots, MySQL named locks; budgeted probe scheduler (hot shards + exponential backoff to 30 min)."
+      - "Read-only-by-construction: anchored allowlist/denylist command policy so set/trip/close can never be expressed on the wire; hand-rolled read-only async FTP client for relay event files."
+      - "Datacenter networking: OT/plant pathing, gateways, collector placement, and multi-site connectivity for reliable device access."
+      - "Operated and productionized multi-site **Linux VMs** (collectors/app stacks): isolation, health, staging vs prod, remote ops."
+      - "Production safety model: allowlist authority, SSO/**RBAC**, audit logs, env-gated human-in-the-loop writes, no unauthorized device writes."
+      - "Root-caused live distributed failures → permanent fixes: fleet-poll hang (missing per-device timeout), duplicate-IP packet loss misdiagnosed as NIC, hidden stagger throttle, binlog churn filling prod disk to 94%, GIL starvation from directory walks, snapshot pinning."
+      # [OT / electrical / controls foundation]
+      - "Controls foundation on live plant systems: **PLCs**, **SCADA**/HMI, protective relays, tags/alarms, and operational constraints."
+      - "Heavy day-to-day work with **Siemens** hardware and software (**TIA Portal**): PLC logic, **datablocks**, I/O, and related tooling."
+      - "Protective relay families: feeder, transformer-differential, generator, and revenue-meter relays; read-only terminal access-level model; **DNP3**/SNTP configuration and point-map modeling."
+      - "LV switchgear breaker trip units: LSIG coordination (Ir/Isd/Ii/Ig), dial-to-amps conversions, CT/PT ratio math, log-log time-current curves rendered in-app."
+      - "Live-vs-design settings audit across the fleet: **~69%** of LV trip units (**2,583/3,763**) flagged vs design; found main-breaker pickups set **5–7×** design, confirmed at the faceplate, escalated to Electrical."
+      - "Designed and managed industrial data structures end-to-end: PLC **datablocks**, device/config databases, and schemas for capture, comparison, and ops."
+      - "Electrical topology engine: facilities EE spreadsheets → scrubbed site→substation→transformer→bus→cubicle graph (**463** nodes at the largest site), roster-drift API, SVG one-line/schematic renderers (UPS, house, MV main-tie-main)."
+      - "Translated electrical schematics/one-lines into software topology models and multi-view investigation boards."
+      - "Integrated **Modbus**, **BACnet**, **MQTT**, **OPC-UA**, terminal automation, and SCADA/HMI data paths between field devices and custom services."
+      - "**Ignition** 8.3 Perspective: headless views-as-JSON dev loop against a sandbox gateway (REST API, Playwright verification, human Designer promotion); ported a ~**330**-view site HMI onto ~**7k** simulated tags; put the multi-site HMI project family (~3.5k files) under Git with CI lint."
+      - "Bench-integrated a PoE **Modbus/TCP** signal tower with the SCADA alarm system (register map, priority→color/buzzer policy, config HMI); hardware installed, network cutover handed off."
+      - "Field/commissioning: protective devices, firmware, connection checks, data-hall power/cooling equipment (CDUs, LV/MV switchgear, UPS), physical alarm lights."
+      - "Authored an ISA-101 / high-performance-HMI design system (gray by default, color only by exception) applied across the operator product and five internal tools."
+      # [interdisciplinary / ramp]
+      - "Interdisciplinary by necessity: ramped electrical, controls, networking, and software in parallel to keep multi-site systems commissioning and shipping."
+      - "Started from a mentor's spreadsheet + bulk-config script: reviewed it (no readback verify, no dry-run), produced a normalized relay/endpoint/config-history schema, then pivoted with the mentor to settings-vs-design."
+      # [infra / platform]
+      - "Deployed multi-site collectors with **Docker Compose** (digest-pinned MySQL, tuned binlog/buffer pool, livez/readyz split), **Ansible** roles + vault, **systemd** timers with phase shift and on-failure paging."
+      - "**GitHub Actions** CI: ruff, mypy, pytest-xdist, migrations against ephemeral MySQL 8, ≥**87%** critical-path coverage gate, DOM contract tests, image publish; SHA-pinned on-VM deploys with poll drain."
+      - "Backup/DR: lean gzip dumps (excluded the 92% metering stream), daily restore points, admin restore API with confirmation token, offsite copy to cloud object storage, container health watchdog."
+      - "Stood up the team's first offsite OT backup pipeline in **3 days**: cloud project/bucket/IAM negotiated with Security, on-host scheduled sync, 30-day versioned retention; SCADA gateway backups leave site **2×/day**."
+      - "Fleet disk-headroom monitor for OT database hosts: PowerShell agents every 10 min → sheet → web app computing measured fill rate and days-to-full; used to steer a live historian migration."
+      - "Scoped an emergency historian migration (Windows MySQL filling ~**3 GB/h**, ~5 days runway) to a 4-node Linux **MySQL 8.4** replica set on **Proxmox** (56 vCPU / 384 GiB / 100 TB); sizing, decision log, runbooks handed off."
+      - "OT-network workarounds: Git over SSH/443, static-IP changes with systemd auto-revert, mesh-VPN remote-access design for unattended HMI displays."
+      - "Load-tested, security-tested, and documented ops so systems ran without single-person dependency."
+      # [product / analytics platform]
+      - "Designed and built a 5-service self-serve plant analytics stack over SCADA historians (**FastAPI**, **TimescaleDB**, **Redis**, **React**/TypeScript/**ECharts**, Docker) in a 3-day sprint (**133** commits, 18 migrations); staged on-site with custom dashboards and a 343-workbook migration gap map."
+      # [AI tooling / agentic engineering]
+      - "Built personal **MCP** server for industrial HMI/SCADA workflows; integrated with agentic coding tools to speed config/debug loops."
+      - "Authored an agentic docs framework (hub-and-spoke AGENTS.md, glossary, capped decision log, learned-lessons ladders, machine-checked doc claims) reused across the team's repos; ran multi-agent parallel dev with adversarial safety/correctness review agents before ship."
+      - "Packaged the headless SCADA build loop as an installable agent skill + offline **1,571-page** vendor docs corpus so successors inherit the workflow on day one; enabled agentic tooling for 6+ colleagues."
+      # [cross-team / internal tools]
+      - "Shipped **5** domain-restricted Google Apps Script web apps (sheet-as-source-of-truth, DEV/PROD deploy gates) for leadership, facilities, food services, construction, and controls."
+      - "Leadership risk register: 5×5 likelihood×impact heat map with filters/CSV export over the team's existing sheet — requested and in production the same day, adopted engineering-wide."
+      - "Multi-site inventory and restock app for Food Services (**4** sites, **12** areas): mobile count/procurement wizard with receipt capture, budget rollups, **13** pre-provisioned monthly workbooks — same-day."
+      - "Construction delivery planner: allocates cooling-equipment deliveries across an **8**-phase × **10**-vendor × **24**-week capacity plan with Gantt, conflict-safe sheet sync, **25** unit tests + browser smoke; handed off."
+      - "Controls work-request intake (form → email + color-coded tracker), pattern reused for two more teams; civil doc migration with **16** Python scripts staging **200+** submittal/RFI/drawing PDFs into vendor-import format."
+      - "Interface between electrical, facilities, field techs, security, and external vendors (software ↔ schematics ↔ SCADA)."
+    - company: The George Washington University
+      position: Technical Support Assistant
+      location: Washington, DC
+      date: 2025-08 – 2026-05
+      highlights:
+      - Resolved **15+** daily Tier 1/2 technical tickets, maintaining system 
+        uptime for university faculty and staff across core IT infrastructure.
+      - Facilitated technical escalations between non-technical stakeholders and
+        Tier 3 IT engineers, reducing average issue resolution time by **~20%**.
+      - Authored comprehensive internal knowledge base articles, standardizing 
+        troubleshooting protocols and accelerating onboarding for new 
+        technicians by **~30%**.
+    - company: Three Stars Fashion Group
+      position: Data Engineer Intern
+      location: Alexandria, Egypt
+      date: 2025-06 – 2025-09
+      highlights:
+      - Automated the processing of supplier inventory spreadsheets using 
+        **Python** and **Pandas**, eliminating manual data cleaning and saving 
+        the supply chain team **16+ hours** weekly.
+      - Deployed a live dashboard (**Flask**, **Chart.js**) to visualize 
+        production line output, allowing managers to pinpoint assembly line 
+        bottlenecks instantly.
+      - Designed a serverless alert system (**AWS Lambda**, **SNS**) to 
+        instantly notify the logistics team of shipment-ready orders, cutting 
+        communication delays by **~80%**.
+    - company: Sunwater Capital
+      position: Data Science Intern
+      location: North Bethesda, MD
+      date: 2025-01 – 2025-05
+      highlights:
+      - Architected an end-to-end data pipeline (**PySpark**, **SerpAPI**) to 
+        automatically extract and clean **[~10,000+]** legislative records, 
+        ensuring reliable data streams for analysis.
+      - Built an AI validation tool utilizing the **OpenAI API**, cutting manual
+        fact-checking time for the research team by **90%**.
+      - Developed a **Python** web scraper incorporating **NLP** to extract 
+        strategic insights and key topics from unstructured committee hearing 
+        transcripts.
+      - Transformed raw web data into analysis-ready datasets using **R** 
+        (dplyr, tidyr), enabling advanced modeling and clear executive 
+        reporting.
+    - company: China Fun Restaurants
+      position: Data Analyst / Assistant Manager
+      location: Charlotte, NC
+      date: 2020-09 – 2024-08
+      highlights:
+      - Implemented a time-series forecasting model on historical sales data to 
+        optimize daily inventory procurement, reducing food waste by **14%** and
+        increasing profit margins by **7%**.
+      - Analyzed a complex **200+** item menu utilizing **Tableau** and **Power 
+        BI** to identify profitability trends, driving data-backed marketing 
+        decisions.
+      - Developed compelling data narratives that successfully influenced a new 
+        menu strategy, generating an additional **$5,000** in monthly revenue.
+    leadership_&_campus_involvement:
+    - company: Association of Computing Machinery (ACM) | George Washington 
+        University
+      position: President
+      date: 2024-08 – Present
+      highlights:
+      - Hosted **10+** professional development workshops covering technical 
+        upskilling, **AI/ML** trends, and software engineering best practices 
+        for the university community.
+      - Scaled chapter membership by **100+** active students through targeted 
+        marketing campaigns, campus events, and cross-organization networking.
+    projects:
+    # Was experience (Lead Data Engineer); moved to projects when SpaceXAI internship started. No co-founder title.
+    - name: "LineSight — AI Factory Analytics Platform"
+      date: 2025-10 – 2026-06
+      summary: "Lead Data Engineer for a factory analytics platform (IoT ingest, multi-tenant MES analytics). Wound down when SpaceXAI internship started (2026-06)."
+      # Facts below restored 2026-09-04 from the pre-move experience entry (were dropped in the projects move).
+      highlights:
+      - "**ERP** + **MES** solution for a **$50M+** ARR textile manufacturer, digitizing shop-floor operations for **6,000+** employees."
+      - "Architected an event-driven IoT data ingestion pipeline (**Python**, **Celery**) parsing **PLC/SCADA** telemetry, processing **10,000+** daily operational records and reducing latency by **95%**."
+      - "Real-time analytics dashboard (**React**, **Vite**) monitoring **OEE** and throughput across **60+** synchronous production lines, sustaining **60 FPS** on legacy shop-floor hardware."
+      - "Designed a Zero-Trust multi-tenant architecture enforcing strict data sovereignty, granular **RBAC** mapped to factory-floor hierarchies, and full auditability across **5** manufacturing facilities."
+      - "Optimized high-traffic analytical endpoints using **SQLAlchemy** (selectin/joined loading) and **PostgreSQL**, eliminating N+1 bottlenecks and cutting latency from **300ms** to **<50ms**."
+      - "Hardened against OWASP Top 10; automated defect-rate and yield tracking workflows that drove continuous production optimization."
+      - "**[Product Demo](https://drive.google.com/file/d/15tm-84NbP3e_RE5n8vTv97zNvIOZiah1/view?usp=drive_link)**"
+    - name: NeuroPilot (Brain-Computer Interface Framework)
+      date: 2026-04 – Present
+      summary: A high-performance, open-source framework for building bi-directional brain-computer interface (BCI) applications, enabling low-latency neural telemetry decoding.
+      highlights:
+      - Architected a modular BCI framework featuring a **Rust**-based telemetry ingest pipeline and a low-latency native macOS client (**SwiftUI**, **Apple Metal**) for real-time, zero-latency cursor rendering.
+      - Engineered a performant mathematical decoding engine in **C++** implementing Kalman Filters, exposed via **pybind11** for **Python** training and bridged to **Swift** for on-device inference.
+      - Designed a clinical dashboard utilizing **FastAPI** and **React (TypeScript)**, backed by **PostgreSQL** and **TimescaleDB** for remote session logging and real-time data review.
+      - Developed a high-fidelity Neural Simulator MVP capable of delivering a continuous stream of synthetic neural spikes over a TCP socket at **100 Hz**, mimicking real implanted BCI hardware.
+      - "**[GitHub Repository](https://github.com/aguo890/neuropilot)**"
+    - name: "Job Automation Suite"
+      date: 2026-02 – Present
+      summary: "Architected an open-source automation platform (**2,000+ clones**) that unifies disparate data scraping and document rendering engines into a centralized web application powered by **Python**, **Streamlit**, and **Docker**."
+      highlights:
+      - "Unified two complex, terminal-based applications into a cohesive monorepo architecture, engineering an intuitive frontend command center using **Python** and **Streamlit** that achieved widespread open-source adoption with over **2,000+** repository clones."
+      - "Engineered an asynchronous web scraping and data ingestion pipeline capable of harvesting and standardizing **1,500+** unstructured web records daily, implementing robust error handling to guarantee continuous uptime and zero rate-limiting interruptions."
+      - "Developed a sophisticated data analytics engine utilizing **Pandas** to execute complex keyword-matching algorithms, automatically parsing unstructured text datasets to isolate, score, and rank the top **5%** most highly correlated records."
+      - "Architected an autonomous document generation pipeline integrating **LLM orchestration** with **ruamel.yaml** for AST-based (Abstract Syntax Tree) data mutation, dynamically compiling outputs via **RenderCV** while guaranteeing **100%** structural data integrity."
+      - "Containerized the entire multi-service application suite utilizing **Docker Compose** to establish a resilient, cross-platform deployment environment with continuous data synchronization, reducing end-to-end processing time from **45** minutes to under **2** minutes."
+      - "**[GitHub Repository](https://github.com/aguo890/Job-Automation-Suite)**"
+    - name: OpenClaw Agentic Suite (Workflow Optimization)
+      date: 2026-01 – Present
+      summary: A highly optimized, multi-agent framework configured to 
+        drastically accelerate personal software engineering and research 
+        lifecycles.
+      highlights:
+      - Customized the OpenClaw architecture to act as a virtual engineering 
+        department, transitioning personal workflow into a managerial role 
+        orchestrating a specialized team of AI "experts."
+      - Engineered parallel execution branches to automate code generation, 
+        deep-dive research, and daily reporting, achieving a **10x** increase in
+        personal shipping velocity.
+      - Optimized the agentic suite to mimic the rapid iteration cycles of elite
+        AI labs, freeing up cognitive bandwidth to focus strictly on high-level 
+        systems architecture and strategic problem-solving.
+    - name: "JEGA: Academic Test Facility"
+      date: 2025-10 – Present
+      summary: "Architected an open-source, full-stack proctoring platform designed to secure academic testing environments through real-time telemetry, spatial mapping, and dynamic classroom administration. Tech Stack: **React (TS)**, **FastAPI**, **MySQL**, **Docker**, **Linux**, **Bash**, **Ansible**, **SSH**, **LDAP**."
+      highlights:
+      - "Engineered a highly concurrent, full-stack architecture utilizing **React (TypeScript)** and an asynchronous **FastAPI (Python)** backend, leveraging **MySQL** connection pooling to sustain sub-**50ms** API response times."
+      - "Automated the mass physical imaging and bare-metal provisioning of **40+** workstations by engineering a suite of custom **Bash** scripts and **Ansible** playbooks, reducing hardware deployment time by **85%**."
+      - "Architected a standardized, remote **Linux** development environment utilizing secure **SSH** configurations, and containerized the application deployment pipeline via **Docker** to guarantee **100%** environment parity."
+      - "Implemented strict enterprise-grade security protocols by integrating **LDAP** for institutional identity verification and engineering a comprehensive **RBAC** system, enforcing session exclusivity across **500+** university accounts."
+      - "Designed a fault-tolerant, atomic file submission engine integrating **Webhooks**, capable of processing bulk **CSV** user imports and asynchronous **Zip** payload streaming for **1,000+** assignments with zero data loss."
+      - "Developed a responsive, real-time instructor dashboard featuring a spatial room mapping system built with **CSS Modules**, providing granular telemetry on student connectivity and upload progress for **150+** concurrent users."
+      - '"**[GitHub Repository](https://github.com/aguo890/capstone)**"'
+    - name: AI-Powered Content Pipeline
+      date: 2025
+      summary: Fully automated system for generating and posting short-form 
+        video content from Reddit stories.
+      highlights:
+      - Automated programmatic video rendering and implemented dynamic, 
+        dyslexic-friendly captioning to boost viewer retention by **~50%**.
+      - Integrated third-party OAuth APIs to schedule and publish content 
+        synchronously across TikTok, Instagram Reels, and YouTube Shorts.
+      - Engineered an API key rotation algorithm for **ElevenLabs**, optimizing 
+        costs for high-volume Text-to-Speech generation.
+    - name: Graduate Application System
+      date: 2024
+      summary: A full-stack management platform for tracking graduate school 
+        application lifecycles.
+      highlights:
+      - Architected a centralized user dashboard enabling applicants to track 
+        submission stages, deadlines, and requirements.
+      - Engineered a document management module with automated status webhooks 
+        to alert users of missing materials or timeline updates.
+    - name: Statistical Analysis in Esports
+      date: 2022
+      summary: Research paper analyzing the impact of resource accumulation on 
+        game outcomes in League of Legends.
+      highlights:
+      - Authored and published quantitative findings in the Journal of Student 
+        Research (JSR) as a peer-reviewed preprint.
+      - Applied rigorous statistical modeling techniques to analyze the 
+        correlation between early-game gold differentials and ultimate match win
+        rates.
+    education:
+    - institution: The George Washington University
+      area: Computer Science
+      degree: Bachelor of Science
+      date: 2026-05
+      location: Washington, DC
+    # Skills = keyword inventory for the tailor. Prefer portable names; tailor picks subset.
+    skills:
+    - label: Languages
+      details: Python, SQL, R, TypeScript, JavaScript, Java, Kotlin, Bash,
+        PowerShell, Google Apps Script
+    - label: Frontend
+      details: React, Next.js, Node.js, Vite, Tailwind, ECharts, Recharts, Zustand,
+        Orval, no-build vanilla JS/CSS, SVG rendering, HTML/CSS,
+        operator dashboards / HMI-style UIs, Playwright
+    - label: Backend
+      details: FastAPI, Node.js, PostgreSQL, TimescaleDB, MySQL 8, SQLite, SQLAlchemy,
+        PyMySQL, Alembic, schema migrations, Redis, Celery, REST APIs, SSE,
+        WebSockets, job orchestration / leases / scheduling, Okta OIDC, JWT
+    - label: Industrial / OT
+      details: Siemens (TIA Portal, PLC datablocks), PLCs, SCADA, Ignition 8.3
+        (Perspective, gateway REST API), MQTT, OPC-UA, Modbus TCP/RTU, BACnet,
+        DNP3/SNTP config, telnet/terminal automation, protective relays (SEL),
+        LV breaker trip units (LSIG, time-current curves), electrical one-lines,
+        schematics, alarms, ISA-101 HMI design, facility power/cooling systems
+        (UPS, MV/LV switchgear, CDUs), OT data modeling, industrial database design
+    - label: Tools, Infra & AI
+      details: Docker Compose, Ansible, systemd, Linux VMs, Proxmox, datacenter/OT
+        networking, GitHub Actions CI, pytest, ruff/mypy, Git, Makefile, Nginx,
+        AWS Lambda, GCP object storage/IAM, Tailscale, SSO/RBAC, backup/DR,
+        MCP servers, agentic coding workflows, AGENTS.md doc frameworks,
+        load/security testing, documentation-as-code
+    - label: Spoken Languages
+      details: English (Native), Mandarin (Fluent)
+design:
+  theme: sb2nov
+  page:
+    top_margin: 0.5in
+    bottom_margin: 0.5in
+    left_margin: 0.5in
+    right_margin: 0.5in
+    show_footer: false
+  typography:
+    font_size:
+      name: 11pt
+      body: 10pt
+      section_titles: 12pt
+    line_spacing: 0.5em
+  section_titles:
+    space_above: 0.3cm
+    space_below: 0.2cm
+  sections:
+    space_between_regular_entries: 0.2cm
+  header:
+    space_below_name: 0.2cm
+    space_below_headline: 0.2cm
+    space_below_connections: 0.2cm
+  entries:
+    side_space: 0cm
+    # Master is a multi-page inventory: let long entries flow across pages instead of
+    # jumping to a fresh page and leaving the previous one blank.
+    allow_page_break: true
+settings:
+  render_command:
+    pdf_path: "rendercv_output/aaron_guo_master_cv.pdf"
+    png_path: "rendercv_output/aaron_guo_master_cv.png"
